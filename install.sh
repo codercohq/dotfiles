@@ -22,15 +22,11 @@ echo "  https://skool.io/coderco"
 echo "============================================================================"
 echo ""
 
-# Detect shell
+# Detect the user's login shell. This script always runs under bash (shebang /
+# curl | bash), so $ZSH_VERSION is never set here, and under `set -u` reading it
+# crashed the installer on every Mac. $SHELL is the shell their terminal opens.
 detect_shell() {
-    if [ -n "$ZSH_VERSION" ]; then
-        echo "zsh"
-    elif [ -n "$BASH_VERSION" ]; then
-        echo "bash"
-    else
-        basename "$SHELL"
-    fi
+    basename "${SHELL:-/bin/bash}"
 }
 
 CURRENT_SHELL=$(detect_shell)
@@ -57,7 +53,11 @@ echo -e "RC file: ${YELLOW}${RC_FILE}${NC}"
 echo ""
 
 # Get script directory (if running from repo)
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd 2>/dev/null || pwd)"
+# Under `curl | bash` there is no script file, so BASH_SOURCE is empty.
+SCRIPT_DIR=""
+if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
 
 # Check if dotfiles directory exists
 if [ -d "$DOTFILES_DIR" ]; then
@@ -72,7 +72,7 @@ else
 fi
 
 # Copy the dotfiles (if running from repo)
-if [ -f "${SCRIPT_DIR}/coderco.sh" ] && [ "$SCRIPT_DIR" != "$DOTFILES_DIR" ]; then
+if [ -n "$SCRIPT_DIR" ] && [ -f "${SCRIPT_DIR}/coderco.sh" ] && [ "$SCRIPT_DIR" != "$DOTFILES_DIR" ]; then
     echo "Copying dotfiles from local repository..."
     cp "${SCRIPT_DIR}/coderco.sh" "${DOTFILES_DIR}/"
     [ -f "${SCRIPT_DIR}/verify.sh" ] && cp "${SCRIPT_DIR}/verify.sh" "${DOTFILES_DIR}/"
@@ -105,8 +105,13 @@ fi
 # Install zshrc (optional - only if user wants it)
 if [[ "$CURRENT_SHELL" == "zsh" ]]; then
     echo ""
-    read -p "Install custom .zshrc configuration? (y/N) " -n 1 -r
-    echo ""
+    # Ask on the terminal: under `curl | bash` stdin is the script itself, so a
+    # plain `read` would swallow the next line of this file.
+    REPLY=""
+    if [ -r /dev/tty ]; then
+        read -p "Install custom .zshrc configuration? (y/N) " -n 1 -r < /dev/tty || REPLY=""
+        echo ""
+    fi
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         ZSHRC_SOURCE="${DOTFILES_DIR}/.zshrc"
         if [ -f "$ZSHRC_SOURCE" ]; then
