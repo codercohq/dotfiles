@@ -1,7 +1,7 @@
 #!/bin/bash
 # ============================================================================
 # CoderCo Dotfiles Installer
-# https://github.com/Coderco-Learning/dotfiles
+# https://github.com/codercohq/dotfiles
 # ============================================================================
 
 set -euo pipefail
@@ -82,13 +82,13 @@ fi
 # Download if not available locally
 if [ ! -f "$CODERCO_SH" ]; then
     echo -e "${YELLOW}Downloading from GitHub...${NC}"
-    if ! curl -fsSL https://raw.githubusercontent.com/Coderco-Learning/dotfiles/main/coderco.sh -o "$CODERCO_SH"; then
+    if ! curl -fsSL https://raw.githubusercontent.com/codercohq/dotfiles/main/coderco.sh -o "$CODERCO_SH"; then
         echo -e "${RED}Failed to download coderco.sh${NC}"
         exit 1
     fi
     # Also download verify.sh if not present
     if [ ! -f "${DOTFILES_DIR}/verify.sh" ]; then
-        curl -fsSL https://raw.githubusercontent.com/Coderco-Learning/dotfiles/main/verify.sh -o "${DOTFILES_DIR}/verify.sh" 2>/dev/null || true
+        curl -fsSL https://raw.githubusercontent.com/codercohq/dotfiles/main/verify.sh -o "${DOTFILES_DIR}/verify.sh" 2>/dev/null || true
     fi
 fi
 

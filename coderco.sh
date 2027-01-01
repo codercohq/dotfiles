@@ -1,6 +1,6 @@
 # ============================================================================
 # CoderCo Dotfiles - DevOps Aliases & Functions
-# https://github.com/coderco-learning/dotfiles
+# https://github.com/codercohq/dotfiles
 # ============================================================================
 # Source this file in your .bashrc or .zshrc:
 #   source ~/.coderco-dotfiles/coderco.sh

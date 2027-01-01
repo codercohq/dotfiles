@@ -4,7 +4,7 @@ Productivity aliases and functions for DevOps engineers. Part of the [CoderCo](h
 
 ## Quick Start
 
-1. Install: `curl -fsSL https://raw.githubusercontent.com/Coderco-Learning/dotfiles/main/install.sh | bash`
+1. Install: `curl -fsSL https://raw.githubusercontent.com/codercohq/dotfiles/main/install.sh | bash`
 2. Restart terminal or run: `source ~/.bashrc` (or `~/.zshrc`)
 3. Type `aliases` to see available shortcuts
 4. Run `~/.coderco-dotfiles/verify.sh` to check your setup
@@ -14,13 +14,13 @@ Productivity aliases and functions for DevOps engineers. Part of the [CoderCo](h
 ### One-Line Install (Recommended)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Coderco-Learning/dotfiles/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/codercohq/dotfiles/main/install.sh | bash
 ```
 
 ### Manual Install
 
 ```bash
-git clone https://github.com/Coderco-Learning/dotfiles.git ~/.coderco-dotfiles
+git clone https://github.com/codercohq/dotfiles.git ~/.coderco-dotfiles
 cd ~/.coderco-dotfiles
 ./install.sh
 ```
@@ -200,7 +200,7 @@ For macOS users, we provide a `Brewfile` to install all development tools and de
 
 ```bash
 # Clone the repo (if you haven't already)
-git clone https://github.com/Coderco-Learning/dotfiles.git ~/.coderco-dotfiles
+git clone https://github.com/codercohq/dotfiles.git ~/.coderco-dotfiles
 cd ~/.coderco-dotfiles
 
 # Install all tools from Brewfile
